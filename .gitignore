@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+var/
+evals/results/latest.json
+evals/results/latest.md

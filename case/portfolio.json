@@ -1,0 +1,20 @@
+{
+  "note": "Known All In Capital portfolio companies. Public names come from live web research this session (CB Insights/press coverage); invested companies from case/memos.json are added since they are the fund's own confirmed record. This list is necessarily incomplete -- CB Insights reports 73 total investments publicly, and we only have specific names for a handful. The conflict-check logic in app/portfolio.py treats an unlisted company as 'unknown, not cleared' rather than 'no conflict,' and always says so.",
+  "companies": [
+    {"name": "PierSight Space", "sector": "deeptech", "source": "public", "conflict_relevance": "low", "description": "Space-tech / satellite company, publicly named as an All In Capital portfolio company."},
+    {"name": "NewMe", "sector": "consumer brands", "source": "public", "conflict_relevance": "low", "description": "D2C fashion brand."},
+    {"name": "Magma", "sector": "consumer tech", "source": "public", "conflict_relevance": "low", "description": "Publicly named portfolio company; specific product not confirmed in our research."},
+    {"name": "Vaaree", "sector": "consumer brands", "source": "public", "conflict_relevance": "low", "description": "D2C home-decor brand; the fund's one confirmed follow-on at Series A."},
+    {"name": "MeetRecord", "sector": "consumer tech / sales-ops SaaS", "source": "public + case notes", "conflict_relevance": "high", "description": "Meeting-notes and call-summary / sales conversation intelligence tool. This is the company referenced in Partner Meeting Notes Meeting 4 (the near-miss conflict where an overlapping applicant was nearly scored 7/10 and advanced before the overlap was caught). Any applicant in call-recording, meeting-summary, or sales-conversation-intelligence space must be checked against this entry specifically."},
+    {"name": "Volt Money", "sector": "fintech", "source": "public", "conflict_relevance": "medium", "description": "Lending-against-assets fintech; one confirmed exit (March 2025, per CB Insights)."},
+    {"name": "SuprSend", "sector": "consumer tech / dev-infra", "source": "public", "conflict_relevance": "low", "description": "Notification infrastructure SaaS."},
+    {"name": "CommandK", "sector": "consumer tech / dev-infra", "source": "public", "conflict_relevance": "low", "description": "Developer tooling."},
+    {"name": "ePlane", "sector": "deeptech", "source": "deal memo (invested)", "conflict_relevance": "medium", "description": "eVTOL / aerial mobility -- from case/memos.json Memo 1."},
+    {"name": "Unbox Robotics", "sector": "deeptech", "source": "deal memo (invested)", "conflict_relevance": "medium", "description": "Warehouse robotics -- from case/memos.json Memo 3."},
+    {"name": "Wint Wealth", "sector": "fintech", "source": "deal memo (invested)", "conflict_relevance": "medium", "description": "Retail bond platform -- from case/memos.json Memo 5."},
+    {"name": "Giva", "sector": "consumer brands", "source": "deal memo (invested)", "conflict_relevance": "medium", "description": "D2C fine jewellery -- from case/memos.json Memo 7."},
+    {"name": "SuperK", "sector": "consumer tech", "source": "deal memo (invested)", "conflict_relevance": "medium", "description": "Small-town retail network -- from case/memos.json Memo 9."},
+    {"name": "Jai Kisan", "sector": "fintech", "source": "deal memo (invested)", "conflict_relevance": "high", "description": "Rural/agri credit -- from case/memos.json Memo 11. Relevant for checking overlap against any rural-credit or agri-fintech applicant."}
+  ],
+  "coverage_caveat": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>All In Capital -- Applicant Triage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>All In Capital -- Applicant Triage</h1>
+    <nav>
+      <a href="index.html" class="active">Applicants</a>
+      <a href="thesis.html">Thesis</a>
+      <a href="trust.html">Trust</a>
+    </nav>
+  </header>
+  <main>
+    <p class="muted" id="status">Loading applicants...</p>
+    <div id="list"></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const statusEl = document.getElementById("status");
+      const list = document.getElementById("list");
+      try {
+        const apps = await fetchJSON("/api/applicants");
+        statusEl.textContent = `${apps.length} inbound applications, scored against the fund's thesis.`;
+        list.innerHTML = apps.map(a => `
+          <div class="card">
+            <div class="row">
+              <div>
+                <a class="company-link" href="applicant.html?id=${encodeURIComponent(a.id)}">${a.company}</a>
+                <div class="muted">${a.sector_selected || ""} -- ask INR ${a.ask_inr_cr ?? "?"} Cr</div>
+              </div>
+              <span class="badge ${a.recommendation}">${a.recommendation.replace("_", " ")}</span>
+            </div>
+            <div class="muted" style="margin-top:6px">${a.rationale}</div>
+          </div>
+        `).join("");
+      } catch (e) {
+        statusEl.textContent = "Failed to load: " + e.message;
+      }
+    })();
+  </script>
+</body>
+</html>

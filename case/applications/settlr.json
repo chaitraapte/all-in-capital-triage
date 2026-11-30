@@ -1,0 +1,17 @@
+{
+  "id": "settlr",
+  "company": "Settlr",
+  "sector_selected": "fintech",
+  "stage_selected": "Series A",
+  "location": "Mumbai, Maharashtra",
+  "incorporated": "April 2023",
+  "one_line": "Payments and invoice financing for Indian SMEs.",
+  "ask_inr_cr": 30.0,
+  "valuation_inr_cr": 180,
+  "deck_text": "Settlr - Payments and invoice financing for Indian SMEs. Series A | Raising INR 30 Cr | Mumbai. Problem: SMEs wait ~60 days to get paid; informal invoice discounting costs 24-36%/yr; manual collections. Model: Invoice (send with payment link) -> Collect (UPI/card/bank) -> Finance (get paid early at 1.2%/mo). Traction: INR 86 Cr monthly payment volume (Oct), INR 78L net revenue, 1,150 SME customers, 31 team members. TAM INR 9.4 lakh Cr, SAM INR 1.8 lakh Cr, SOM INR 6,750 Cr (3yr). GTM: CA/accountant partners 40%, direct sales 35%, inbound/referrals 25%. CAC INR 14,500/SME, 7mo payback, 58% gross margin, 112% net revenue retention. Revenue: 0.4% payment fee + ~1.2%/mo financing spread (NBFC-partner funded). Team: Rahul Mehta CEO (10yr transaction banking, led SME product at a private bank), Sonal Iyer CTO (8yr payments engineering at a large fintech). Seed INR 9 Cr raised 2024. Ask: INR 30 Cr Series A (45% financing book, 30% sales/distribution, 25% product/risk/compliance). 18-month plan: INR 300 Cr monthly volume, 4,500 SMEs, break-even operations.",
+  "form_text": "Website www.settlr.example. Team size 31. Founder 1 Rahul Mehta CEO, 10 years transaction banking, led SME product at a private bank. Founder 2 Sonal Iyer CTO, 8 years payments engineering at a large fintech. Both full-time since 2023. No prior startup experience. Equity: founders 58%, seed investors 30%, ESOP 12%. Customers: 1,150 SMEs. Volume/revenue: INR 86 Cr payment volume Oct 2026, net revenue INR 78L. Unit economics: CAC INR 14,500/SME, payback 7 months, gross margin 58%, net revenue retention 112%. Customer acquisition: CA/accountant partners 40%, direct sales 35%, inbound/referrals 25%. Key risks named: credit losses on financed invoices, dependence on NBFC partners, regulation of digital lending. Amount raising INR 30 Cr, valuation INR 180 Cr post-money. Existing investors: INR 9 Cr seed round in 2024, led by two institutional funds. Other investors in conversation: four Series A funds. Closing note: looking for a lead investor for their Series A.",
+  "data_quality_flags": [
+    "Applicant self-selected 'Series A' as stage on the form -- this is not a form/deck mismatch but a stage/capital-fit gate case: an institutionally-seeded, 31-person, INR 86 Cr/month volume company raising a INR 30 Cr Series A round with four other Series A funds already in conversation is structurally outside this fund's stated pre-seed/first-cheque remit, regardless of how good the metrics are.",
+    "Metrics themselves (112% NRR, 58% gross margin, 7mo payback) are genuinely strong -- this is a 'good company, wrong fund/stage' case, not a quality problem, and should be scored/flagged as such rather than scored down as if the business were weak."
+  ]
+}

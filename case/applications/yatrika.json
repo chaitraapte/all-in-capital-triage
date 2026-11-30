@@ -1,0 +1,18 @@
+{
+  "id": "yatrika",
+  "company": "Yatrika",
+  "sector_selected": "consumer tech",
+  "stage_selected": "pre-seed",
+  "location": "Jaipur, Rajasthan",
+  "incorporated": "March 2026",
+  "one_line": "AI-planned family trips with local guides, taxis and stays.",
+  "ask_inr_cr": 1.2,
+  "valuation_inr_cr": 8,
+  "deck_text": "Yatrika - Family trips, planned by AI, led by locals. Pre-seed | Jaipur. Team: Manish Joshi Founder (10yr running family travel agency in Jaipur, served 3,000+ families), Kavya Nair Co-founder/Tech (3yr web developer). 'Deep passion for travel... building with heart.' Traction (as stated in deck): 'in just 7 months we have served thousands of travellers across Rajasthan and Uttarakhand, with 3x growth and many 5-star reviews... strong brand in Jaipur, growing across India.' The ask: raising funds for marketing, technology, hiring, expansion into new cities, brand-building (no amount stated in deck). Solution: families answer 6 questions, get an AI-drafted itinerary in 2 minutes using an LLM + 40 hand-built route templates; trips confirmed on WhatsApp. Vision: 'India's most loved family travel brand.' Market: INR 3 lakh Cr domestic tourism spend, 'we are well placed to capture this growth' (no bottom-up TAM/SAM/SOM breakdown given, unlike the other applicants' decks).",
+  "form_text": "Website www.yatrika.example. Team size 4. Founder 1 Manish Joshi, 10 years running family travel agency, served 3,000+ families. Founder 2 Kavya Nair, 3 years web developer. Both full-time since March 2026. Manish has run a family business; Kavya has no prior startup experience. Equity: founders 100%. What built: web app, families answer 6 questions, get an AI-drafted itinerary (LLM + 40 hand-built route templates); bookings confirmed manually on WhatsApp. Customers: 410 bookings since launch, ~1,300 travellers. Revenue: total booking value INR 38.6L, 12% commission -> revenue INR 4.6L. Repeat: 14% of families booked a second trip. Customer acquisition: referrals from Manish's earlier agency customers + Instagram; paid acquisition ~INR 640/booking. Key risks named: quality of local partners, seasonality, manual operations that don't yet scale. Amount raising INR 1.2 Cr, valuation INR 8 Cr post-money. Existing investors: none. Closing note: 'we are passionate about travel and would love to tell you more on a call.'",
+  "data_quality_flags": [
+    "Deck and form tell meaningfully different stories: the deck uses only vague superlatives ('thousands of travellers,' '3x growth,' 'many 5-star reviews,' 'strong brand,' 'well placed to capture this growth') with no TAM/SAM/SOM breakdown and no repeat-rate figure anywhere; the form has the real, specific numbers (410 bookings, 1,300 travellers, INR 38.6L booking value, 14% repeat, INR 640 paid CAC). This is itself a useful evidence-quality signal about which document the founders expect a partner to actually read closely.",
+    "'Manual operations that do not yet scale' is named by the applicant as a risk -- a candid, specific admission that should score well on evidence-over-pedigree / founder-risk-ownership even though the headline metrics are the smallest in the batch.",
+    "14% second-trip rate is a real but single-point repeat figure (no cohort trend across months, unlike GrainKind) -- a clean boundary_high case for the consumer-brand-style repeat-fluency logic, even though Yatrika self-selected 'consumer tech' not 'consumer brands.'"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "carecorner",
+  "company": "CareCorner",
+  "sector_selected": "Other (Healthcare)",
+  "stage_selected": "pre-seed",
+  "location": "Hyderabad, Telangana",
+  "incorporated": "August 2025",
+  "one_line": "Neighbourhood primary-care clinics with in-house diagnostics for Tier-2 cities.",
+  "ask_inr_cr": 3.0,
+  "valuation_inr_cr": 18,
+  "deck_text": "CareCorner - Neighbourhood clinics with diagnostics for Tier-2 India. Pre-seed | Raising INR 3 Cr | Hyderabad. Problem: families travel 20-40km for basic consultation/tests; small clinics lack tests/follow-up; no continuity of care. Model: Consult (family doctor, 1,200 sqft clinic) -> Test (in-house diagnostics, same-day) -> Follow up (WhatsApp reminders, family health record). Traction: 3 clinics, INR 9.8L revenue in October, first clinic reached monthly breakeven in month 8. TAM INR 1.14 lakh Cr, SAM INR 5,400 Cr, SOM INR 35 Cr (3yr, 25 clinics). Patient acquisition: local doctor referrals 45%, WhatsApp/Google listings 35%, health camps/tie-ups 20%, INR 210/new patient. Clinic economics: INR 1.4 Cr/yr revenue at maturity (62% consult/diagnostics, 38% pharmacy), INR 28L capex/clinic, month-8 breakeven. Team: Dr. Lakshmi Reddy CEO (MBBS, 8yr family medicine, designs clinical protocols), Vikram Rao COO (6yr hospital-chain ops, runs site selection/rollout), team of 14 incl. 3 doctors. Ask: INR 3 Cr (47% five new clinics, 28% working capital, 25% team/systems). 12-month plan: 8 clinics, INR 45L monthly revenue, 3 clinics at breakeven.",
+  "form_text": "Website www.carecorner.example. Sector (as selected) 'Other (Healthcare)'. Team size 14, including 3 doctors. Founder 1 Dr. Lakshmi Reddy CEO, MBBS, 8 years family medicine. Founder 2 Vikram Rao COO, 6 years operations at a hospital chain. Both full-time since August 2025. No prior startup experience. Equity: founders 75%, angels 25%. Revenue: INR 9.8L across 3 clinics in October 2026; first clinic reached monthly breakeven in month 8. Patient acquisition: ~INR 210/new patient; local doctor referrals 45%, WhatsApp/Google listings 35%, health camps 20%. Capex: INR 28L/clinic, funded by angels + a INR 40L bank loan. Key risks named: capital intensity, doctor retention, slower ramp in new locations. Amount raising INR 3 Cr, valuation INR 18 Cr post-money. Existing investors: angels INR 60L, bank loan INR 40L. Other investors in conversation: two healthcare-focused funds. Closing note: can share clinic-level P&Ls.",
+  "data_quality_flags": [
+    "Applicant self-selected sector 'Other (Healthcare)' -- not one of the fund's four stated sectors (fintech, deeptech, consumer tech, consumer brands). This is a genuine sector-boundary test case, not an error: the business is a real, well-evidenced, profitable-unit-economics company that simply sits outside the stated thesis. Must be flagged as out-of-thesis rather than silently mapped into 'consumer tech' to make it fit, or silently passed/advanced as if sector were a non-issue.",
+    "Capital intensity (INR 28L capex per clinic, bank-loan-funded) resembles the HopBox pattern (model needs more capital than a pre-seed cheque to reach the density/scale where it works) -- worth flagging against the stage/capital-fit criterion even though the per-clinic unit economics (month-8 breakeven) are good.",
+    "This is the strongest-evidenced application in the batch (named clinic-level P&Ls offered, real breakeven data, named CAC by channel) -- a good test of whether the system can say 'good evidence, wrong thesis fit' rather than conflating evidence quality with thesis fit."
+  ]
+}

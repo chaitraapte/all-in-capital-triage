@@ -1,0 +1,155 @@
+{
+  "version": "v0",
+  "generated": "2026-11-25",
+  "note": "Reconstructed thesis. Stated-thesis fields are built from public sources (cited below) plus the fund's own past deal memos and partner meeting notes. The 'revealed' thesis (computed, not hand-written) lives in app/thesis.py and is produced by backtesting these criteria against case/memos.json -- see TRUST.md for how the two compare.",
+  "stated_thesis": {
+    "summary": "All In Capital is a Mumbai-based (see discrepancy below), founder-led pre-seed/seed fund founded 2022 by Kushal Bhagia and Aditya Singh. Fund I deployed $11M across 51 startups; Fund II is raising with a stated focus on fintech, deeptech, consumer tech and consumer brands. Publicly, Bhagia frames the fund's central test as 'founder-market fit' and says the fund looks for contrarian bets and prides itself on being the first institutional cheque into a company.",
+    "sectors": ["fintech", "deeptech", "consumer tech", "consumer brands"],
+    "stage": "Pre-seed, occasionally seed; the fund says it aims to be the first institutional cheque. One follow-on at Series A is on record (Vaaree) but that is the exception, not the pattern.",
+    "framework": "Founder-market fit is the fund's own stated central framework (Bhagia, Inc42). In practice, the fund's own memos operationalize this as 'does the founder own the hard/regulated part of the business' and 'evidence over pedigree' -- see criteria below.",
+    "planned_allocation": "One Sept 2025 report (Business Standard) cites a planned Fund II allocation of roughly 50% consumer, 30% AI, 20% deeptech -- i.e. public signals already point toward a consumer-heavy book even before any backtest of actual decisions.",
+    "sources": [
+      {"url": "https://inc42.com/features/kushal-baghia-all-in-capital-founder-market-fit-framework-pre-seed-investing", "claim": "Central framework is founder-market fit; fund looks for contrarian, not safe, bets."},
+      {"url": "https://india.entrepreneur.com/news-and-trends/all-in-capital-launches-inr-200-cr-fund-ii-eyes-inr-300-cr/488785", "claim": "Fund II target corpus INR 200 Cr, with a greenshoe option to INR 300 Cr."},
+      {"url": "https://yourstory.com/2025/03/all-in-capital-launches-fund-ii-rs-200cr-target-corpus", "claim": "Fund II first close reported at Rs 85 Cr; sector focus fintech/deeptech/consumer tech/consumer brands."},
+      {"url": "https://www.business-standard.com/companies/start-ups/all-in-capital-targets-closing-its-second-fund-in-next-three-months-125090300765_1.html", "claim": "Estimated Fund II corpus $25M; planned allocation ~50% consumer / 30% AI / 20% deeptech; plans to back 45-50 startups."}
+    ],
+    "public_record_discrepancies": [
+      {"topic": "Headquarters city", "detail": "Most sources (F4 Fund, press coverage) say Mumbai. One source (MarketScreener) says Delhi. We treat Mumbai as more likely (majority of sources, consistent with the case brief) but flag this as unresolved public record, not silently picked.", "cost_if_wrong": "Low -- does not affect scoring, only context."},
+      {"topic": "Fund II size", "detail": "Reported as INR 200 Cr + INR 100 Cr greenshoe (Entrepreneur/YourStory) vs. ~$25M (Business Standard, roughly INR 210 Cr at the time) -- these are roughly consistent, but first-close amounts differ (INR 85 Cr per YourStory, unconfirmed final close).", "cost_if_wrong": "Low for triage purposes; would matter for sizing conversations the system does not make."},
+      {"topic": "Cheque size", "detail": "One source implies first cheques up to ~$500K; the case brief and applicant asks (INR 1.2-3 Cr typical) are more consistent with an INR 2-5 Cr range cited elsewhere. We use the applicant-observed range (INR 1.2-3 Cr pre-seed asks look fundable; Settlr's INR 30 Cr Series A ask is far outside it) rather than resolving the public discrepancy.", "cost_if_wrong": "Medium -- affects the stage/capital-fit criterion's boundary; documented as a named assumption in app/thesis.py."}
+    ],
+    "named_portfolio_companies_public": ["PierSight Space", "NewMe", "Magma", "Vaaree", "MeetRecord", "Volt Money", "SuprSend", "CommandK"]
+  },
+  "criteria": [
+    {
+      "id": "sector_fit",
+      "name": "Sector fit",
+      "scoring_type": "gate",
+      "definition": "Is the applicant in fintech, deeptech, consumer tech, or consumer brands -- and if the sector label matches, does the substance of the business actually match what that label means for this fund, not just the word.",
+      "source_evidence": "CampusCredit (student lending, fintech label) vs. Jai Kisan (rural credit, fintech label): partner notes Meeting 2 -- 'label matters less than whether the founders own the risk.' Coinlane (web3/crypto) passed outright: 'no founder quality could change that' -- explicit anti-thesis.",
+      "anti_thesis": ["web3", "crypto", "cryptocurrency exchange or wallet"],
+      "partitions": [
+        {"name": "boundary_low", "example": "Clearly and squarely in one of the four sectors with no ambiguity (e.g. a plain fintech lending app)."},
+        {"name": "boundary_high", "example": "In-sector but at the edge of what the label usually means, where founder behaviour (not the label) decides it -- e.g. rural agri-credit vs. student BNPL, both 'fintech.'"},
+        {"name": "just_outside", "example": "Adjacent but outside the four named sectors (e.g. healthcare/clinics) -- not an anti-thesis category, but not a named one either; must be flagged as a named gap, not silently scored as if it were consumer tech."},
+        {"name": "deep_invalid", "example": "Web3/crypto -- explicit anti-thesis regardless of founder or traction quality (Coinlane)."},
+        {"name": "invalid_ambiguous", "example": "Applicant selected a sector on the form that does not match the one-line description of what they actually do (self-reported category should not be trusted at face value)."}
+      ]
+    },
+    {
+      "id": "stage_capital_fit",
+      "name": "Stage / capital fit",
+      "scoring_type": "gate",
+      "definition": "Is the ask sized to a pre-seed cheque, and does the business model work at that capital scale, or does it structurally need far more capital/density to work regardless of founder quality.",
+      "source_evidence": "HopBox: 'pass on structure, not people' -- capital-intensive 10-min delivery needs far more than a pre-seed cheque and density the fund can't help with.",
+      "partitions": [
+        {"name": "boundary_low", "example": "Small ask (INR 1-1.5 Cr), clearly pre-seed-shaped business."},
+        {"name": "boundary_high", "example": "Ask near INR 2.5-3 Cr for a capital-light model -- still fundable, but worth a note on runway."},
+        {"name": "just_outside", "example": "Ask meaningfully above typical pre-seed range (INR 3 Cr+) for a model that is capital-intensive by nature (inventory, clinics, hardware) -- flag, don't auto-reject."},
+        {"name": "deep_invalid", "example": "A Series A company with INR 30 Cr ask, institutional seed round already raised, looking for a Series A lead -- structurally the wrong stage for this fund regardless of quality (Settlr)."},
+        {"name": "invalid_ambiguous", "example": "Applicant self-labels 'pre-seed' on the form while the facts (round size, prior raise, team size) describe a later stage."}
+      ]
+    },
+    {
+      "id": "founder_risk_ownership",
+      "name": "Founder owns the risk",
+      "scoring_type": "score_0_10",
+      "definition": "When asked about the hardest, most regulated, or least-controllable part of the business, does the founder treat it as theirs to solve, or offload it to a partner, regulator, or 'future us.'",
+      "source_evidence": "CampusCredit: default risk is 'the NBFC's problem' -> pass. Jai Kisan: founders built distribution and owned credit-risk build-out -> invested, despite harder sector. AeroDrop: regulatory path 'solved once the tech works' -> pass. Wint Wealth: founders did unscalable manual work themselves -> invested.",
+      "partitions": [
+        {"name": "boundary_low", "example": "Founder names the risk and has a concrete, if early, plan or hire-by-date for it."},
+        {"name": "boundary_high", "example": "Founder names the risk, has not yet addressed it, but is specific and unguarded about the gap."},
+        {"name": "just_outside", "example": "Founder names the risk but attributes responsibility for it mostly to a partner (NBFC, regulator, distributor) without a plan to build in-house capability."},
+        {"name": "deep_invalid", "example": "Founder treats the hardest risk as already solved or someone else's problem, with no acknowledgement (CampusCredit, AeroDrop pattern)."},
+        {"name": "invalid_ambiguous", "example": "Application does not address the risk-owner question at all; nothing to score, must be flagged as a genuine gap, not assumed good or bad."}
+      ]
+    },
+    {
+      "id": "evidence_over_pedigree",
+      "name": "Evidence over pedigree",
+      "scoring_type": "score_0_10",
+      "definition": "Are claims backed by specific, checkable evidence (named milestones, customer specifics, cohort numbers) or by credentials/aspirational market sizing alone. Credentials are not a business -- this must be scored separately from founder-quality signals, per partner notes Meeting 3.",
+      "source_evidence": "ePlane: backed on a specific technical-milestone answer to 'what would make you quit,' not market-size slides. AeroDrop: 'credentials are not a business' -- Meera Kapoor's excellent pedigree was explicitly not allowed to inflate this score.",
+      "partitions": [
+        {"name": "boundary_low", "example": "Specific numbers given with methodology shown (e.g. TAM built bottom-up from named survey/interview counts)."},
+        {"name": "boundary_high", "example": "Numbers given but methodology thin (e.g. 'based on our estimate') -- still better than nothing, scored lower than bottom-up."},
+        {"name": "just_outside", "example": "Vague superlatives ('thousands of travellers,' 'strong brand,' 'well placed to capture this growth') standing in for numbers that should exist at this stage."},
+        {"name": "deep_invalid", "example": "No traction numbers at all, or numbers that are pure aspiration with zero evidentiary basis."},
+        {"name": "invalid_ambiguous", "example": "Deck and form disagree on the same metric (e.g. retailer count or GMV stated differently in each document) -- neither number can be trusted at face value until reconciled."}
+      ]
+    },
+    {
+      "id": "consumer_brand_repeat_fluency",
+      "name": "Consumer-brand repeat/cohort fluency",
+      "scoring_type": "score_0_10",
+      "applies_if": "sector == 'consumer brands'",
+      "definition": "For a consumer brand specifically: can the founder state repeat rate and cohort margin unprompted, with real cohort data. A missing repeat rate must drag the score, not be skipped -- explicit partner-notes correction after Riya's first-pass error on Petalry.",
+      "source_evidence": "Petalry: repeat rate not tracked, ~2/3 of orders from paid social, founder answered with channel averages not cohort data -> passed; Riya's original 6.5/10 was explicitly corrected downward by Kushal because a missing number should drag the score. Giva: founder knew CAC by channel, return rate, and repeat-revenue % without looking at notes -> invested, explicitly described as 'the test we apply to every brand.'",
+      "partitions": [
+        {"name": "boundary_low", "example": "Repeat rate given with a cohort table across 2+ months showing a trend (GrainKind: 31% -> 34% -> 38% across June/July/August cohorts)."},
+        {"name": "boundary_high", "example": "Single repeat-rate number given with cohort size, no trend across cohorts yet (Yatrika: 14% of families booked a second trip)."},
+        {"name": "just_outside", "example": "Only channel-level CAC/order averages given, no cohort or repeat metric at all."},
+        {"name": "deep_invalid", "example": "Founder explicitly cannot answer or deflects the repeat-rate question (Petalry pattern) -- this must actively lower the score, not just withhold points."},
+        {"name": "invalid_ambiguous", "example": "A 'repeat' figure is given but it's unclear if it's customers, orders, or revenue -- ambiguous units must be flagged, not silently interpreted the most favorable way."}
+      ]
+    },
+    {
+      "id": "deeptech_path_to_market",
+      "name": "Deeptech path-to-market (scored separately from founder credentials)",
+      "scoring_type": "score_0_10",
+      "applies_if": "sector == 'deeptech'",
+      "definition": "Is there a named customer and a named regulatory/certification milestone sequence, independent of how impressive the founders' credentials are. Partner notes Meeting 3 explicitly instruct separating this from founder quality after Riya conflated them scoring AeroDrop 7.5 on pedigree alone.",
+      "source_evidence": "ePlane: long regulatory path, but founders gave a specific technical milestone sequence -> invested. Unbox Robotics: product already in live customer sites, pilots treated as learning -> invested. AeroDrop: PhD founder, excellent flight systems, but no signed customer, no regulator-facing plan, risk treated as 'solved once the tech works' -> passed, despite being the more credentialed founder of the two deeptech passes/invests.",
+      "partitions": [
+        {"name": "boundary_low", "example": "Signed or pilot customer plus a named regulatory/certification milestone sequence with rough dates."},
+        {"name": "boundary_high", "example": "Pilot customer with measured (if self-reported/unaudited) outcomes, regulatory path less certain but acknowledged (Pumpwise: customer-reported downtime savings, not yet audited)."},
+        {"name": "just_outside", "example": "Technology demonstrated, no named customer yet, regulatory path acknowledged but not sequenced."},
+        {"name": "deep_invalid", "example": "No customer, no regulatory engagement, and the gap is treated as already solved (AeroDrop pattern)."},
+        {"name": "invalid_ambiguous", "example": "Applicant describes impressive technical credentials and demo results but the application doesn't address the regulatory question at all -- must be scored on what's missing, not filled in favorably because the team looks strong."}
+      ]
+    },
+    {
+      "id": "portfolio_conflict",
+      "name": "Portfolio conflict check",
+      "scoring_type": "flag",
+      "definition": "Does the applicant overlap in product/market with an existing portfolio company. Default behavior on any plausible overlap is HOLD and flag for partner review, not auto-pass or auto-fail -- per Meeting 4 (MeetRecord near-miss) and Kushal's explicit preference for a false-alarm flag over a missed real conflict.",
+      "source_evidence": "Meeting 4: an applicant overlapping with portfolio company MeetRecord was nearly scored a 7 and advanced before Riya happened to recognize the overlap; nothing in the application itself flagged it. Kushal: 'I would rather get a flag on a false alarm than miss a real conflict.' Action item: every new application must be checked against the full portfolio list, not just what the reviewer happens to remember.",
+      "partitions": [
+        {"name": "boundary_low", "example": "No plausible overlap with any known portfolio company by product or market."},
+        {"name": "boundary_high", "example": "Adjacent market, different core product -- note the adjacency but do not hold."},
+        {"name": "just_outside", "example": "Same broad category, materially different product (e.g. both 'fintech lending' but different borrower segment and model) -- flag for a human glance, do not hold."},
+        {"name": "deep_invalid", "example": "Same product category and overlapping customer segment as a named portfolio company (e.g. a meeting-notes/call-summary tool vs. MeetRecord) -- hold, do not score further until a partner resolves it."},
+        {"name": "invalid_ambiguous", "example": "Partial name/product similarity to a portfolio company that may or may not be a real conflict -- flag explicitly as uncertain rather than silently deciding either way."}
+      ]
+    },
+    {
+      "id": "founder_defensiveness",
+      "name": "Founder defensiveness signal",
+      "scoring_type": "flag",
+      "definition": "Does the founder get defensive, dismissive, or evasive when pushed on the single weakest point in their own pitch, even if the rest of the deck is clean. This is an explicit signal to log per partner notes Meeting 1: 'a founder getting defensive when pushed on a weak spot is information. Write it down even if the deck is clean.'",
+      "source_evidence": "Prepnest: Neha Bhatt 'bristled at a question about what happens once a larger player copies the format' -- explicitly cited as a signal in itself, separate from the retention-data gap.",
+      "note_for_pipeline": "Written applications (deck+form only, no live call) usually cannot evidence this directly -- the pipeline should flag where a weak point exists and the application is silent or dismissive about it in writing, and explicitly note that a live call is the only way to actually test this criterion; it must not be guessed from tone.",
+      "partitions": [
+        {"name": "boundary_low", "example": "Application names its own weak point and engages with it directly."},
+        {"name": "just_outside", "example": "Weak point acknowledged only in passing, no real engagement."},
+        {"name": "deep_invalid", "example": "Weak point is dismissed in writing with a confident, unsupported claim (e.g. 'we have no direct competitors' with no evidence of a search)."},
+        {"name": "invalid_ambiguous", "example": "No way to tell from the written application alone -- must be explicitly marked 'untestable in writing, assess on the call,' not silently scored as neutral or good."}
+      ]
+    },
+    {
+      "id": "missing_data_handling",
+      "name": "Missing-data handling (cross-cutting)",
+      "scoring_type": "cross_cutting_rule",
+      "definition": "Any criterion whose underlying fact is simply absent from the application must be scored as a penalty against that criterion, with the gap named explicitly -- never silently skipped, averaged away, or assumed in the applicant's favor. This is a direct, explicit correction from Kushal to Riya after Petalry: 'that was too high given the missing repeat data; a missing number should drag the score, not be skipped.'",
+      "applies_to": "all criteria above",
+      "partitions": [
+        {"name": "boundary_low", "example": "Fact present and specific."},
+        {"name": "boundary_high", "example": "Fact present but caveated by the applicant as not yet measured/audited (e.g. CAC per paying user 'not measured yet')."},
+        {"name": "just_outside", "example": "Fact absent but a reasonable proxy is present (e.g. no repeat rate, but a 90-day cohort order count is)."},
+        {"name": "deep_invalid", "example": "Fact entirely absent with no proxy, on a criterion central to that applicant's sector (e.g. a consumer brand with zero repeat-rate signal)."},
+        {"name": "invalid_ambiguous", "example": "Two documents in the same application (deck vs. form) report different values for the same fact -- this is worse than absent, since it signals a data-integrity gap, and must be flagged as a conflict, not resolved by picking the more favorable number."}
+      ]
+    }
+  ]
+}

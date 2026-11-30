@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Applicant -- All In Capital Triage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>All In Capital -- Applicant Triage</h1>
+    <nav>
+      <a href="index.html">Applicants</a>
+      <a href="thesis.html">Thesis</a>
+      <a href="trust.html">Trust</a>
+    </nav>
+  </header>
+  <main>
+    <a class="back-link" href="index.html">&larr; all applicants</a>
+    <div id="content"><p class="muted">Loading...</p></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    const id = qs("id");
+
+    function renderCriterion(c) {
+      const gap = c.gap ? `<div class="gap-list">Gap: ${c.gap}</div>` : "";
+      const corr = c.corrections_applied && c.corrections_applied.length
+        ? `<div class="muted">Correction applied (${c.corrections_applied.length}): ${c.corrections_applied.map(a => a.reason).join("; ")}</div>`
+        : "";
+      return `
+        <div class="criterion">
+          <div><strong>${c.criterion_id}</strong><span class="partition-tag">${c.partition}</span>
+            ${c.value !== null && c.value !== undefined ? `<span class="muted"> value: ${c.value}</span>` : ""}
+          </div>
+          <div class="muted" style="margin-top:4px">${c.reasoning}</div>
+          ${gap}${corr}
+          <div class="correction-form">
+            <input type="text" placeholder="corrected value" data-crit="${c.criterion_id}" class="corr-value" />
+            <input type="text" placeholder="reason" class="corr-reason" />
+            <button onclick="submitCorrection('${c.criterion_id}', this)">Correct</button>
+          </div>
+        </div>`;
+    }
+
+    async function submitCorrection(criterionId, btn) {
+      const container = btn.closest(".correction-form");
+      const value = container.querySelector(".corr-value").value;
+      const reason = container.querySelector(".corr-reason").value;
+      if (!value || !reason) { alert("Enter both a value and a reason."); return; }
+      await fetchJSON(`/api/applicants/${id}/correct`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ criterion_id: criterionId, new_value: value, reason }),
+      });
+      load();
+    }
+
+    async function load() {
+      const content = document.getElementById("content");
+      try {
+        const data = await fetchJSON(`/api/applicants/${id}`);
+        const a = data.applicant;
+        const r = data.result;
+        const pc = r.portfolio_conflict;
+        content.innerHTML = `
+          <h2>${a.company} <span class="badge ${r.recommendation}">${r.recommendation.replace("_"," ")}</span></h2>
+          <p class="muted">${a.one_line} -- ${a.sector_selected}, ${a.stage_selected}, asking INR ${a.ask_inr_cr ?? "?"} Cr</p>
+          <div class="card"><strong>Rationale:</strong> ${r.rationale}</div>
+
+          <h3>Per-criterion scorecard</h3>
+          <div class="card">${r.criteria.map(renderCriterion).join("")}</div>
+
+          <h3>Portfolio conflict check</h3>
+          <div class="card">
+            <div>Status: <strong>${pc.status}</strong></div>
+            ${pc.matches.map(m => `<div class="muted">vs. ${m.company} (overlap: ${m.overlap_tokens.join(", ")}, relevance: ${m.conflict_relevance})</div>`).join("")}
+            <div class="muted" style="margin-top:6px">${pc.coverage_note}</div>
+          </div>
+
+          <h3>What we don't know</h3>
+          <div class="card">${r.gaps.length ? r.gaps.map(g => `<div class="gap-list">- ${g}</div>`).join("") : "<em>No gaps flagged.</em>"}</div>
+
+          <h3>Narrative</h3>
+          <pre class="narrative">${r.narrative}</pre>
+
+          ${r.recommendation === "ADVANCE" ? `
+          <h3>Next step</h3>
+          <div class="card">
+            <a href="/api/applicants/${id}/schedule.ics"><button>Download .ics for proposed call slot</button></a>
+            <button onclick="showDraftEmail()">Show draft outreach email</button>
+            <div id="draft-email"></div>
+          </div>` : ""}
+        `;
+      } catch (e) {
+        content.innerHTML = `<p class="muted">Failed to load: ${e.message}</p>`;
+      }
+    }
+
+    async function showDraftEmail() {
+      const d = await fetchJSON(`/api/applicants/${id}/draft-email`);
+      document.getElementById("draft-email").innerHTML =
+        `<pre class="narrative">Subject: ${d.subject}\n\n${d.body}\n\n(${d.note})</pre>`;
+    }
+
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+{
+  "note": "Transcribed from MESA_T2_Case 03_Deal Memos.pdf. Used for backtesting: the harness scores these as if they were fresh applicants (ignoring the 'decision'/'why' fields) and compares its own call to the fund's recorded decision.",
+  "memos": [
+    {
+      "id": "eplane",
+      "company": "The ePlane Company",
+      "sector": "deeptech",
+      "sub_sector": "aerial mobility (eVTOL)",
+      "stage": "early round",
+      "source": "warm intro, Fund I founder network",
+      "decision": "INVESTED",
+      "what_it_does": "Electric vertical take-off and landing (eVTOL) aircraft and unmanned aerial vehicles for short-range intracity travel. Incubated at IIT Madras; founded 2016.",
+      "founders": "Pranjal Mehta (CEO) and Satyanarayanan Chakravarthy (CTO). Deep technical credibility (CTO) plus a commercial operator (CEO), both long-tenured on the problem. Neither has shipped a certified aircraft or run large-scale manufacturing.",
+      "risks": "Long, founder-uncontrolled regulation/certification timeline. High capital intensity, first revenue far away. Market sizing in the deck was aspirational.",
+      "why": "Underwrote the founders, not the market slide: they answered 'what would make you quit?' with a specific technical milestone, not a platitude. Thesis fit: deeptech at the earliest stage is a founder bet. Cheque sized for a long-duration regulatory path.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_high",
+        "founder_risk_ownership": "boundary_low",
+        "evidence_over_pedigree": "boundary_low",
+        "deeptech_path_to_market": "boundary_low",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "petalry",
+      "company": "Petalry",
+      "sector": "consumer brands",
+      "sub_sector": "D2C beauty / skincare",
+      "stage": "pre-seed",
+      "source": "public application form",
+      "decision": "PASSED",
+      "what_it_does": "DTC skincare brand, own site + marketplaces. ~18 months old, a few thousand monthly orders, strong Instagram presence.",
+      "founders": "Anika Rao, solo founder, ex-brand manager at a large FMCG company. Articulate, strong at brand/creative. Candid that she'd never owned a P&L, no co-founder on ops/supply chain. Answered unit-economics questions with channel averages, not cohort data.",
+      "risks": "CAC rising month on month; ~2/3 of orders from paid social. Repeat rate not tracked. Single contract manufacturer. Crowded category with better-funded incumbents.",
+      "why": "Real brand, real orders -- reached a call on that basis. Passed because growth looked bought not earned, and the founder could not give repeat rate. Consumer-brand investing here turns on whether the founder instinctively thinks in cohorts/margins; she did not, in this call. Would reconsider with 6 months of cohort data + an ops co-founder.",
+      "partner_notes_flag": "Riya's first-pass score (6.5/10) was explicitly corrected downward by Kushal: a missing number should drag the score, not be skipped. Also flagged in Meeting 5 as one of the 'uneasy' cases worth re-examining later.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_low",
+        "consumer_brand_repeat_fluency": "deep_invalid",
+        "evidence_over_pedigree": "just_outside",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "unbox_robotics",
+      "company": "Unbox Robotics",
+      "sector": "deeptech",
+      "sub_sector": "warehouse robotics",
+      "stage": "early round",
+      "source": "warm intro, co-investor",
+      "decision": "INVESTED",
+      "what_it_does": "Compact AI-assisted robotic package-sorting systems for e-commerce/logistics warehouses. Pune-based, founded 2019.",
+      "founders": "Pramod Ghadge (CEO) and Shahid Memon (CTO). Clean split (company-builder / machine-builder). Talked about specific customer sites and pilot failures unprompted. CEO still learning enterprise procurement sales; Pune hardware hiring unproven.",
+      "risks": "Long enterprise sales cycles, uncertain pilot-to-rollout conversion, unproven hardware margins at scale, well-funded global competitors.",
+      "why": "Deeptech with a nearer path to revenue than most: concrete customer pain, product already live in sites, founders treated pilots as learning not marketing. Comfortable carrying pilot-conversion risk at this stage.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_low",
+        "founder_risk_ownership": "boundary_low",
+        "evidence_over_pedigree": "boundary_low",
+        "deeptech_path_to_market": "boundary_low",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "hopbox",
+      "company": "HopBox",
+      "sector": "consumer tech",
+      "sub_sector": "10-minute delivery",
+      "stage": "pre-seed",
+      "source": "warm intro",
+      "decision": "PASSED",
+      "what_it_does": "Hyperlocal grocery/essentials delivery under 10 minutes from dark stores, one city neighbourhood cluster.",
+      "founders": "Varun Malhotra and Dev Sethi, former quick-commerce ops managers. Real, detailed operational knowledge; energetic. Could not describe a path to profitability that didn't depend on a large raise to reach density; treated that as someone else's problem.",
+      "risks": "Capital-intensive, only works at density. Well-funded incumbents. Contribution margin negative on data shown. Unproven loyalty.",
+      "why": "Good operators, wrong game for a pre-seed fund. Model needs far more capital than this fund deploys; didn't want to be the small cheque diluted once larger funds set terms. Pass on structure, not people; said they'd reconsider with a dense, narrower niche and positive contribution margin.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "deep_invalid",
+        "founder_risk_ownership": "just_outside",
+        "evidence_over_pedigree": "boundary_high",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "wint_wealth",
+      "company": "Wint Wealth",
+      "sector": "fintech",
+      "sub_sector": "bonds / fixed income",
+      "stage": "early round",
+      "source": "founder referral",
+      "decision": "INVESTED",
+      "what_it_does": "Platform making bond-market products accessible to retail investors in India. Early on, run almost manually.",
+      "founders": "Ajinkya Kulkarni and co-founders. Talked to prospective users directly, explained bonds by hand, ran a basic lead-gen site, arranged transactions manually, joined intro calls themselves. No obvious scale mechanism yet; evolving regulatory perimeter for retail debt distribution.",
+      "risks": "Regulation of retail access to debt products. Trust slow to build where mistakes cost real money. Small early volumes.",
+      "why": "Real pain point (retail investors can't easily buy quality bonds) and a founder doing unscalable things in the right order -- sat across the table from the customer first instead of building on an assumption. Founder-market fit decided it, plus clear understanding that trust, not technology, was the bottleneck.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_low",
+        "founder_risk_ownership": "boundary_low",
+        "evidence_over_pedigree": "boundary_high",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "campuscredit",
+      "company": "CampusCredit",
+      "sector": "fintech",
+      "sub_sector": "student credit / BNPL",
+      "stage": "pre-seed",
+      "source": "public application form",
+      "decision": "PASSED",
+      "what_it_does": "BNPL and small-ticket credit for college students, underwritten with parent co-signer data and campus ambassador networks.",
+      "founders": "Rohan Iyer (24, recent engineering grad) and a classmate CTO. Smart, hungry, strong on campus distribution. No experience in credit/collections/risk; dismissed default-rate questions as 'something the NBFC partner handles.'",
+      "risks": "Depends on NBFC partner for licence/balance sheet. Hard student collections. Unclear bureau data on first-time borrowers. Regulatory scrutiny of digital lending.",
+      "why": "Fintech is core to the thesis, but this one fails on the founder question. A lending founder who does not own risk is a distribution business carrying a lender's liabilities. Encouraged them to hire a credit lead before raising.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_low",
+        "founder_risk_ownership": "deep_invalid",
+        "evidence_over_pedigree": "boundary_high",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "giva",
+      "company": "Giva",
+      "sector": "consumer brands",
+      "sub_sector": "jewellery (D2C)",
+      "stage": "early round",
+      "source": "public application form",
+      "decision": "INVESTED",
+      "what_it_does": "Online-first fine silver jewellery brand, founded 2019, expanded into gold/lab-grown diamonds and offline presence.",
+      "founders": "Ishendra Agarwal, IIT Kanpur alumnus. Talked repeat purchase, gifting occasions, product margin -- not follower counts. Knew CAC by channel, return rate, % revenue from repeat customers, unprompted.",
+      "risks": "Inventory/working-capital intensity. Heavy marketplace/paid-channel reliance early. Established jewellers going digital.",
+      "why": "The D2C passes usually fail on repeat rate; this one passed the exact test the fund applies to every brand -- founder could state cohort repeat behaviour and gross margin without notes. A consumer-brand cheque at pre-seed is only defensible when the founder thinks like an operator.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_high",
+        "consumer_brand_repeat_fluency": "boundary_low",
+        "evidence_over_pedigree": "boundary_low",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "aerodrop",
+      "company": "AeroDrop",
+      "sector": "deeptech",
+      "sub_sector": "drone delivery",
+      "stage": "pre-seed",
+      "source": "warm intro",
+      "decision": "PASSED",
+      "what_it_does": "Autonomous drone delivery of medical supplies/small parcels over short distances; working prototype, a handful of demo flights.",
+      "founders": "Dr. Meera Kapoor, aerospace PhD, strong research record, plus a recently-joined ops co-founder. Technically excellent, convincing on flight systems. Little to say on paying customer, liability for a failed delivery, or regulatory path to routine BVLOS ops -- viewed those as 'solved once the tech works.'",
+      "risks": "Uncertain multi-year regulatory permission. No signed customer. Liability/insurance unaddressed. Weak commercial co-founder.",
+      "why": "High-quality technologist, but the file had no customer, no regulator path, and the founder treated all three as secondary. Contrast with ePlane, where the regulatory path was equally long but founders had a clear milestone sequence. Would reconsider with a signed pilot customer and a regulator-facing plan.",
+      "partner_notes_flag": "Riya had scored this 7.5/10, largely on founder credentials; Kushal: 'credentials are not a business. Score the evidence, not the pedigree.' Prompted the explicit rule to separate founder-quality from path-to-market in scoring going forward.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_low",
+        "founder_risk_ownership": "deep_invalid",
+        "evidence_over_pedigree": "just_outside",
+        "deeptech_path_to_market": "deep_invalid",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "superk",
+      "company": "SuperK",
+      "sector": "consumer tech",
+      "sub_sector": "small-town retail",
+      "stage": "early round",
+      "source": "warm intro, Fund I founder",
+      "decision": "INVESTED",
+      "what_it_does": "Tech-enabled grocery retail network for small towns; rebrands neighbourhood stores with standardised pricing/supply/discounts/digital billing. Founded 2020, Andhra Pradesh small towns.",
+      "founders": "Anil Thontepu (growth/product, SE-Asia services marketplace background) and Neeraj Menta (ops, cafeteria-management + fintech background). Complementary pair; spent months in small-town stores learning how shopkeepers operate -- unusual for metro-based tech founders.",
+      "risks": "Operationally intense, thin margins, store-owner trust/retention, small-town supply chain. Limited same-store-sales data at the time.",
+      "why": "Founder behaviour decided it: visited dozens of stores, could describe what owners actually wanted (working capital, price support, a branded look -- not 'technology'). Franchise-style model with real field execution is hard to copy; right sort of risk for a founder pair already on the ground.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_high",
+        "founder_risk_ownership": "boundary_low",
+        "evidence_over_pedigree": "boundary_high",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "coinlane",
+      "company": "Coinlane",
+      "sector": "web3",
+      "sub_sector": "crypto exchange and wallet",
+      "stage": "pre-seed",
+      "source": "public application form",
+      "decision": "PASSED",
+      "what_it_does": "Retail crypto trading app and wallet for Indian users, fiat on-ramp via a payment partner. Growing referral-driven user base.",
+      "founders": "Siddharth Menon (ex-growth lead, payments company) and a blockchain-engineering co-founder. Capable, fast-moving, real user growth. Spoke confidently about regulation but it amounted to a bet that rules would become friendlier; no plan for the scenario where they didn't.",
+      "risks": "Regulatory/tax uncertainty on crypto in India. Banking/payment-partner dependency. Cyclical trading revenue. Intense competition from large exchanges.",
+      "why": "Outside the areas the fund backs -- no founder quality could change that. Decision was about the category, not the people: a business whose existence depends on a favourable regulatory change is not underwritten at pre-seed here. Declined quickly and said why.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "deep_invalid",
+        "founder_risk_ownership": "just_outside",
+        "evidence_over_pedigree": "boundary_high",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "jai_kisan",
+      "company": "Jai Kisan",
+      "sector": "fintech",
+      "sub_sector": "rural / agri credit",
+      "stage": "early round",
+      "source": "warm intro",
+      "decision": "INVESTED",
+      "what_it_does": "Financing for farmers/rural households for income-generating purchases (agri/dairy equipment). Mumbai-based, founded 2017.",
+      "founders": "Arjun Ahluwalia and Adriel Maniego. Built distribution across many channel-partner locations/districts, registered and assessed thousands of farmers before scaling lending -- started with the borrower, not the app. Credit-risk depth needs to be built/hired quickly as lending scales.",
+      "risks": "Rural credit risk/collections, regulatory exposure, channel-partner dependence, monsoon/crop seasonality.",
+      "why": "The harder cousin of the CampusCredit pass -- also a lending business, but these founders did the unglamorous groundwork in the field and the discussion centred on how they'd build credit-risk depth. Deciding question: did the founders treat risk as theirs. Here, yes. Resolved internally that founder behaviour matters more than the sector label.",
+      "partner_notes_flag": "Meeting 2: explicitly debated whether rural credit fits the stated sector label at all ('fintech' on paper, 'nothing like what most people mean' per Riya); resolved yes, subject to a credit-risk hire plan, on founder behaviour not label.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_high",
+        "stage_capital_fit": "boundary_low",
+        "founder_risk_ownership": "boundary_low",
+        "evidence_over_pedigree": "boundary_low",
+        "portfolio_conflict": "boundary_low"
+      }
+    },
+    {
+      "id": "prepnest",
+      "company": "Prepnest",
+      "sector": "consumer tech",
+      "sub_sector": "exam-prep",
+      "stage": "pre-seed",
+      "source": "warm intro",
+      "decision": "PASSED",
+      "what_it_does": "Mobile-first test-prep app for competitive exams, video lessons + adaptive practice. Strong early downloads.",
+      "founders": "Neha Bhatt, former teacher with a popular online following, plus a technical co-founder. Excellent teaching ability, real audience, clearly passionate. On retention: 'students keep coming back because the content is great,' no 30/90-day numbers. Bristled at a question about a larger player copying the format.",
+      "risks": "Crowded, entrenched, heavily-funded category. Retention/paid-conversion not shown. Content-led, founder-dependent product, hard to scale beyond one teacher.",
+      "why": "Likeable, talented founder, real audience -- passed because the product is the teacher and the data didn't show it travelling beyond her. Weak defensibility, and she didn't seem to want to examine that; a founder who gets defensive on the questions that matter is itself a signal.",
+      "partner_notes_flag": "Meeting 5: Kushal flagged this as one of the cases he's least sure they got right, since a competitor with a similar format has since done well -- named as one of the 'three uneasy passes' worth re-examining, alongside Petalry.",
+      "ground_truth_criteria_signals": {
+        "sector_fit": "boundary_low",
+        "stage_capital_fit": "boundary_low",
+        "evidence_over_pedigree": "just_outside",
+        "founder_defensiveness": "deep_invalid",
+        "portfolio_conflict": "boundary_low"
+      }
+    }
+  ]
+}

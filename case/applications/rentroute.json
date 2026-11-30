@@ -1,0 +1,18 @@
+{
+  "id": "rentroute",
+  "company": "RentRoute",
+  "sector_selected": "fintech",
+  "stage_selected": "pre-seed",
+  "location": "Bengaluru, Karnataka",
+  "incorporated": "May 2026",
+  "one_line": "App to pay rent by credit card.",
+  "ask_inr_cr": 1.8,
+  "valuation_inr_cr": 12,
+  "deck_text": "RentRoute - Pay your rent with your credit card. Pre-seed | Raising INR 1.8 Cr | Bengaluru. Problem: rent is 25-40% of a young professional's income; landlords won't take cards so reward points go unused; rent due on 1st but salary may arrive later. Model: Add rent details -> Pay by card -> Landlord gets cash within a day. Traction: INR 6.1 Cr rent paid in 4 months, 1,900 users, 2,400 payments, INR 11L revenue (1.8% fee). Market: INR 1.5 lakh Cr annual urban rent paid in India; 1% capture = INR 1,500 Cr volume. Competition: 'we have no direct competitors' -- existing payment apps focus on electricity/mobile/credit-card-repayment bills. Revenue: 1.8% platform fee; referral income from card issuers 'coming.' Team: Sameer Qureshi CEO (4yr product manager at a fintech, launched two payments features), Divya Menon Growth (5yr consumer marketing); engineering by contract developers. Ask: INR 1.8 Cr (55% marketing, 25% engineering, 20% operations). 12-month plan: INR 20 Cr monthly rent volume.",
+  "form_text": "Website www.rentroute.example. Team size 4 (2 founders, 2 contract developers). Founder 1 Sameer Qureshi CEO, 4 years product manager at a fintech, launched two payments features. Founder 2 Divya Menon Growth, 5 years consumer marketing. Sameer full-time since June 2026, Divya full-time since August 2026. No prior startup experience. Equity: founders 100%. What built: mobile app, users pay rent by credit card; RentRoute pays the landlord's bank account through a payment aggregator partner. Users: 1,900 registered, 1,100 paid at least once. Rent volume: INR 6.1 Cr since July 2026 across 2,400 payments. Revenue: 1.8% fee = INR 11L gross; after 0.9% paid to the payment partner, net revenue INR 5.5L. Customer acquisition: mostly organic/word of mouth; small paid tests saw ~INR 120/registered user; 'we have not measured cost per paying user.' Dependencies named: single payment aggregator partner; banks/card networks have changed rules on rent payments before, 'a change would hit us directly.' Amount raising INR 1.8 Cr, valuation INR 12 Cr post-money. Existing investors: none; founders put in INR 18L of savings. Closing note: 'we believe rent is a large, underserved payment category.'",
+  "data_quality_flags": [
+    "Applicant explicitly states 'we have not measured cost per paying user' -- only a registered-user CAC proxy (INR 120) is given, not the number that actually matters (cost per paying/retained user). This is a clean missing-data test case: the fact is absent but a (weaker) proxy exists.",
+    "Single-payment-aggregator dependency and a history of card-network rule changes affecting exactly this use case is named candidly by the founders as a direct, existential risk -- but no mitigation plan or backup partner is described; founder names the risk without yet owning a plan for it (boundary between 'just_outside' and 'deep_invalid' on founder-risk-ownership).",
+    "'We have no direct competitors' is stated with no evidence of a competitive search having been done -- a soft founder-defensiveness/evidence-quality flag per the Prepnest pattern in the thesis ('we have no direct competitors' with no evidence of a search), even though nothing here suggests the founders were pushed on it."
+  ]
+}

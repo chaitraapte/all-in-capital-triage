@@ -1,0 +1,18 @@
+{
+  "id": "talkbook",
+  "company": "Talkbook",
+  "sector_selected": "consumer tech",
+  "stage_selected": "pre-seed",
+  "location": "Chennai, Tamil Nadu",
+  "incorporated": "February 2026",
+  "one_line": "AI call summaries and automatic CRM updates for Indian sales teams, including code-mixed languages.",
+  "ask_inr_cr": 2.0,
+  "valuation_inr_cr": 12,
+  "deck_text": "Talkbook - AI call summaries and CRM updates for Indian sales teams. Pre-seed | Raising INR 2 Cr | Chennai. Problem: reps spend ~5hrs/week on notes/CRM; managers hear ~3% of calls; global tools transcribe Hindi-English/Tamil-English poorly. Why now: better code-mixed speech models, 8x cheaper inference in 2 years, BFSI/edtech/real-estate inside-sales teams scaling fast. Model: Call -> Summarise (in rep's language) -> Update (CRM fields auto-fill). Traction: 16 paying teams in 4 months, 340 paid seats, MRR INR 2.1L (INR 1.9L per form). TAM INR 4,200 Cr, SAM INR 660 Cr, SOM INR 27 Cr (3-year, 45,000 seats). GTM: founder-led outbound 9/16 teams, referrals 5/16, CRM consultants 2/16. CAC INR 48,000/team (incl. founder time at nominal salary), ~5mo payback, 70% gross margin. Competitive table vs Gong/global tools and meeting note-takers (Otter/Fireflies): claims strong on Indian languages, built for India, lower price (INR 500/seat/mo vs INR 9,000+/1,500). Team: Arun Kumar CEO (6yr product lead at a CRM software co), Meenakshi S CTO (4yr speech ML at a speech-tech co), team of 8. Ask: INR 2 Cr (50% engineering/LLMs, 30% sales, 20% security/ops). 12-month plan: 80 paying teams, INR 12L MRR.",
+  "form_text": "Website www.talkbook.example. Team size 8. Founder 1 Arun Kumar CEO, 6 years product lead at a CRM software company. Founder 2 Meenakshi S CTO, 4 years speech ML at a speech-technology company. Both full-time since March 2026. No prior startup experience, either founder. Equity: founders 95%, ESOP 5%. Customers: 16 paying teams, 340 paid seats. Revenue: MRR INR 1.9L (INR 500/seat/mo). Unit economics: CAC ~INR 48,000/team incl. founder time at nominal salary; gross margin 70%; payback ~5 months. Customer acquisition: founder-led outbound 9 teams, referrals 5, CRM consultants 2. Competition: Gong and similar global tools, meeting note-takers like Otter/Fireflies; 'we do not know of an India-first player.' Key risks named: telecom call-recording restrictions, accuracy on noisy calls, customer concentration in BFSI. Amount raising INR 2 Cr, valuation INR 12 Cr post. Existing investors: none. Other investors in conversation: one pre-seed fund. Closing note: would value introductions to sales leaders at Indian BFSI and edtech companies.",
+  "data_quality_flags": [
+    "MRR figure: deck's chart shows INR 2.1L current-month MRR; form's narrative states INR 1.9L -- minor inconsistency, worth noting not necessarily disqualifying.",
+    "Named key risk is telecom call-recording regulation (consent to record calls) -- this is the central regulated-risk question for this business; applicant names it as a risk but gives no plan for how consent/compliance is handled today.",
+    "No cohort/retention data (seat churn, logo churn) disclosed despite 4 months of paying customers -- a fair amount of evidence is given on acquisition CAC but not on retention, which is the more important number this early."
+  ]
+}

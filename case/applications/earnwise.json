@@ -1,0 +1,20 @@
+{
+  "id": "earnwise",
+  "company": "EarnWise",
+  "sector_selected": "fintech",
+  "stage_selected": "pre-seed",
+  "location": "Gurugram, Haryana",
+  "incorporated": "January 2026",
+  "one_line": "Earned wage access for India's gig and shift workers.",
+  "ask_inr_cr": 2.0,
+  "valuation_inr_cr": 12,
+  "deck_text": "EarnWise - Earned wage access for India's gig and shift workers. Pre-seed | Raising INR 2 Cr | Gurugram. Problem: workers wait a month for pay they've earned; cash gaps; many borrow at 5-10%/month from informal lenders; employers lose workers who need money sooner. Why now: UPI wallets, gig boom, HR tech integration. Model: Earn (workers see earned wages) -> Withdraw (up to 50% instantly for a flat fee) -> Repay (employer deducts from next payroll). Traction: INR 38L advanced in 4 months, 4 enterprise clients live, 1,600 workers enabled. TAM INR 14,400 Cr (10M gig/shift workers x INR 12,000 avg monthly advance x 12%). Team: Rohit Arora, Founder/CEO, ex-Goldman Sachs, ex-Google, MBA IIM Ahmedabad; tech led by an advisor, ex-CTO of a lending startup, team of 12. Ask: INR 2 Cr (40% advances book, 30% sales, 30% team). 12-month plan: 15 enterprise clients, 25,000 workers.",
+  "form_text": "Website www.earnwise.example. Team size 5 (founder, 2 outsourced developers, 1 ops, 1 sales). Founder: Rohit Arora -- 10-week summer analyst internship at an investment bank; 5-month contract role through a vendor at a large tech company; MBA at a tier-2 business school (2022-2024); 18 months at a payments startup. Earlier co-founder left July 2026, has moved on. Equity: founder 85%, one angel 15%. Customers: 1 enterprise client live, 2 in pilot (deck says 4 enterprise clients live -- conflicts with form). Workers: 1,600 enabled. Advances: INR 38L disbursed since July 2026. Funding of advances: 'our partner NBFC's balance sheet under an agreement in principle, and partly by the founder's savings.' Customer acquisition: direct outreach by founder to HR heads. Key risks named by applicant: regulation of digital lending and employer payroll integration. Existing investors: one angel, INR 25L. Other investors in conversation: none. Closing line: 'We have a strong market and we are moving fast.'",
+  "data_quality_flags": [
+    "Deck claims '4 enterprise clients' live; form says '1 enterprise client live and 2 in pilot' -- direct conflict on the single most important traction number.",
+    "Founder bio reads as padded/thin for the role claimed (10-week internship, 5-month vendor contract, tier-2 MBA) -- credentials-vs-substance test case.",
+    "Co-founder departure (July 2026) disclosed but not explained or addressed.",
+    "Core regulatory/funding risk (NBFC balance sheet funding is only 'an agreement in principle,' not signed) stated almost in passing, not engaged with as a central risk.",
+    "No mention of who owns default/repayment risk if a worker's employer doesn't actually deduct the advance -- the central fintech-lending risk-ownership question is simply unaddressed."
+  ]
+}

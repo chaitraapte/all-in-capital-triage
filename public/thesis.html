@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Thesis -- All In Capital Triage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>All In Capital -- Applicant Triage</h1>
+    <nav>
+      <a href="index.html">Applicants</a>
+      <a href="thesis.html" class="active">Thesis</a>
+      <a href="trust.html">Trust</a>
+    </nav>
+  </header>
+  <main>
+    <div id="content"><p class="muted">Loading...</p></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const content = document.getElementById("content");
+      try {
+        const { stated, revealed } = await fetchJSON("/api/thesis");
+        const st = stated.stated_thesis;
+        content.innerHTML = `
+          <h2>Stated thesis (public record)</h2>
+          <div class="card">
+            <p>${st.summary}</p>
+            <p class="muted">Sectors: ${st.sectors.join(", ")}. Stage: ${st.stage}</p>
+            <p class="muted">Framework: ${st.framework}</p>
+            <h4>Sources</h4>
+            ${st.sources.map(s => `<div class="muted">- <a href="${s.url}" style="color:inherit">${s.url}</a>: ${s.claim}</div>`).join("")}
+            <h4>Public record discrepancies (named, not resolved)</h4>
+            ${st.public_record_discrepancies.map(d => `<div class="gap-list">- ${d.topic}: ${d.detail}</div>`).join("")}
+          </div>
+
+          <h2>Criteria (what the fund actually scores on, per its own memos)</h2>
+          <div class="card">
+            ${stated.criteria.map(c => `
+              <div class="criterion">
+                <strong>${c.name}</strong>
+                <div class="muted">${c.definition}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <h2>Revealed thesis (computed from the backtest)</h2>
+          <div class="card">
+            ${revealed ? `
+              <p>${revealed.drift_note}</p>
+              <p class="muted">${revealed.disagreement_count} disagreement(s) between the system and the fund's actual historical calls:</p>
+              ${revealed.disagreements.map(d => `<div class="muted">- ${d.company}: fund said ${d.actual}, system said ${d.system}</div>`).join("")}
+            ` : `<p class="muted">Run <code>python evals/harness.py</code> to compute this.</p>`}
+          </div>
+        `;
+      } catch (e) {
+        content.innerHTML = `<p class="muted">Failed to load: ${e.message}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

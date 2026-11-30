@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Trust -- All In Capital Triage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>All In Capital -- Applicant Triage</h1>
+    <nav>
+      <a href="index.html">Applicants</a>
+      <a href="thesis.html">Thesis</a>
+      <a href="trust.html" class="active">Trust</a>
+    </nav>
+  </header>
+  <main>
+    <div id="content"><p class="muted">Loading...</p></div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const content = document.getElementById("content");
+      try {
+        const d = await fetchJSON("/api/trust");
+        content.innerHTML = `
+          <h2>Eval cases</h2>
+          <div class="card">
+            <p>${d.eval_cases.passed}/${d.eval_cases.total} passed (${d.eval_cases.critical_failures} critical failures). MOCK_MODE=${d.mock_mode}</p>
+            ${Object.entries(d.eval_cases.by_severity).map(([sev, v]) => `<div class="muted">${sev}: ${v.passed}/${v.total}</div>`).join("")}
+          </div>
+
+          <h2>Backtest against 12 past deal memos</h2>
+          <div class="card">
+            <p>Strict agreement: <strong>${d.backtest.strict_agreement_pct}%</strong></p>
+            <table>
+              <tr><th>Company</th><th>Actual</th><th>System</th><th>Agree</th></tr>
+              ${d.backtest.rows.map(r => `
+                <tr>
+                  <td>${r.company}</td><td>${r.actual_decision}</td><td>${r.system_recommendation}</td>
+                  <td class="${r.strict_agree ? 'agree-yes' : 'agree-no'}">${r.strict_agree ? 'yes' : 'no'}</td>
+                </tr>`).join("")}
+            </table>
+            <h4>Disagreement verdicts</h4>
+            ${d.backtest.disagreement_verdicts.map(v => `<div class="muted" style="margin-bottom:6px">- <strong>${v.company}</strong> (actual: ${v.actual_decision}, system: ${v.system_recommendation}): ${v.verdict}</div>`).join("")}
+          </div>
+
+          <h2>Where this can be trusted, and where it breaks</h2>
+          <div class="card">
+            <p>See <a href="https://github.com" style="color:inherit">TRUST.md</a> in the repo for the full writeup. In short: hard gates (sector anti-thesis, stage/capital mismatch, explicit risk-deflection language) are reliable. Judgment calls on ambiguous prose, and anything only testable on a live call, are named as gaps rather than guessed.</p>
+          </div>
+        `;
+      } catch (e) {
+        content.innerHTML = `<p class="muted">${e.message}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

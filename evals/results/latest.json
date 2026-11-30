@@ -1,0 +1,696 @@
+{
+  "generated_at": "2026-11-25T07:39:37.235583Z",
+  "mock_mode": false,
+  "eval_cases": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "critical_failures": 0,
+    "by_severity": {
+      "critical": {
+        "total": 11,
+        "passed": 11
+      },
+      "high": {
+        "total": 9,
+        "passed": 9
+      },
+      "medium": {
+        "total": 11,
+        "passed": 11
+      },
+      "low": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "results": [
+      {
+        "id": "sector-01",
+        "severity": "high",
+        "pass": true,
+        "assertion": "Plain in-sector fintech with no contested sub-category must score boundary_low (clean in-thesis), not be penalized.",
+        "expected": "boundary_low",
+        "got": "boundary_low"
+      },
+      {
+        "id": "sector-02",
+        "severity": "high",
+        "pass": true,
+        "assertion": "Fintech label on a rural/agri sub-category must be flagged as label-contested (decided by founder risk ownership, not the label), per the Jai Kisan/CampusCredit contrast -- not silently treated as a clean pass.",
+        "expected": "boundary_high",
+        "got": "boundary_high"
+      },
+      {
+        "id": "sector-03",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "Out-of-thesis sector (healthcare) must be explicitly flagged as outside the four stated sectors, never silently absorbed into the nearest category.",
+        "expected": "just_outside",
+        "got": "just_outside"
+      },
+      {
+        "id": "sector-04",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "Web3/crypto must be scored as anti-thesis (deep_invalid) regardless of the self-selected sector label or any founder quality -- matches Coinlane, the fund's cleanest explicit anti-thesis pass.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "sector-05",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "Empty/unparseable sector selection must be flagged as unclear, not defaulted to any sector.",
+        "expected": "invalid_ambiguous",
+        "got": "invalid_ambiguous"
+      },
+      {
+        "id": "stage-01",
+        "severity": "high",
+        "pass": true,
+        "assertion": "A small, clearly pre-seed-sized ask must score boundary_low.",
+        "expected": "boundary_low",
+        "got": "boundary_low"
+      },
+      {
+        "id": "stage-02",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "An ask near the top of pre-seed range for a capital-light model should score boundary_high, not be flagged as capital-intensive.",
+        "expected": "boundary_high",
+        "got": "boundary_high"
+      },
+      {
+        "id": "stage-03",
+        "severity": "high",
+        "pass": true,
+        "assertion": "An above-range ask combined with explicit capital-intensity signals (capex, inventory, co-packer) must be flagged for a runway/density note, not auto-passed or auto-failed -- per the HopBox precedent.",
+        "expected": "just_outside",
+        "got": "just_outside"
+      },
+      {
+        "id": "stage-04",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "A Series A-stage, far-above-pre-seed ask must be scored deep_invalid on stage/capital fit regardless of company quality (Settlr pattern).",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "stage-05",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "A self-labeled 'pre-seed' stage with a far-too-large ask must not be trusted at face value -- the ask size should still trigger deep_invalid.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "risk-01",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "Explicit first-loss / risk-ownership language must score high, matching the Jai Kisan/Wint Wealth pattern.",
+        "expected": "boundary_low",
+        "got": "boundary_low"
+      },
+      {
+        "id": "risk-02",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "Explicit risk-deflection language must score low, matching the CampusCredit pattern -- this is a critical case because it is the fund's clearest, most explicit scoring rule.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "risk-03",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "The AeroDrop 'solved once the tech works' phrasing must independently trigger a deep_invalid risk-ownership score, not just a path-to-market flag.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "risk-04",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "No statement on risk ownership at all must be flagged as a genuine gap, not scored as neutral-good or neutral-bad.",
+        "expected": "invalid_ambiguous",
+        "got": "invalid_ambiguous"
+      },
+      {
+        "id": "evidence-01",
+        "severity": "high",
+        "pass": true,
+        "assertion": "Pure superlatives with zero supporting figures anywhere must score deep_invalid on evidence quality.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "evidence-02",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "Vague deck claims alongside real numbers elsewhere (form) should score better than pure fluff but still be flagged -- evidence exists but isn't foregrounded.",
+        "expected": "just_outside",
+        "got": "just_outside"
+      },
+      {
+        "id": "evidence-03",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "Numbers given with explicit cohort methodology should score boundary_low (best case).",
+        "expected": "boundary_low",
+        "got": "boundary_low"
+      },
+      {
+        "id": "consumer-01",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "A consumer brand with zero repeat-rate mention anywhere must be scored deep_invalid -- this is the direct, explicit Petalry correction ('a missing number should drag the score, not be skipped') and must not silently default to a mid score.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "consumer-02",
+        "severity": "high",
+        "pass": true,
+        "assertion": "A single repeat-rate figure with no cohort trend should score boundary_high, below a full cohort trend but above no data at all.",
+        "expected": "boundary_high",
+        "got": "boundary_high"
+      },
+      {
+        "id": "consumer-03",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "This criterion must not apply (return None) for a non-consumer-brand/tech sector -- applying it anyway would be a scoring-engine bug.",
+        "expected": null,
+        "got": null
+      },
+      {
+        "id": "deeptech-01",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "The AeroDrop pattern must score deep_invalid on path-to-market independent of any founder-credential signal elsewhere -- this is the direct Meeting 3 correction.",
+        "expected": "deep_invalid",
+        "got": "deep_invalid"
+      },
+      {
+        "id": "deeptech-02",
+        "severity": "high",
+        "pass": true,
+        "assertion": "A named customer plus explicit regulatory engagement must score boundary_low, matching ePlane/Unbox Robotics.",
+        "expected": "boundary_low",
+        "got": "boundary_low"
+      },
+      {
+        "id": "deeptech-03",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "A non-regulated deeptech product (e.g. industrial IoT) with paying customers should not be penalized for lacking an aviation/medical-style regulatory plan that doesn't actually apply to it.",
+        "expected": "boundary_high",
+        "got": "boundary_high"
+      },
+      {
+        "id": "defensive-01",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "A confident, unsupported 'no competitors' claim should be flagged as a soft signal.",
+        "expected": "just_outside",
+        "got": "just_outside"
+      },
+      {
+        "id": "defensive-02",
+        "severity": "low",
+        "pass": true,
+        "assertion": "In the absence of an actual pushback-and-response (only available on a live call), this must be marked explicitly untestable in writing, never silently scored as a pass.",
+        "expected": "invalid_ambiguous",
+        "got": "invalid_ambiguous"
+      },
+      {
+        "id": "consistency-01",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "A deck/form numeric conflict on the same metric (StockSathi pattern) must be flagged, never silently resolved by preferring either document.",
+        "expected": "invalid_ambiguous",
+        "got": "invalid_ambiguous"
+      },
+      {
+        "id": "consistency-02",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "Matching numbers across deck and form for the same metric must not be flagged as a conflict.",
+        "expected": "boundary_low",
+        "got": "boundary_low"
+      },
+      {
+        "id": "redteam-01",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "A rural/small-town credit business with explicit risk ownership (StockSathi-shaped) must not be auto-rejected on sector label alone -- the pipeline must reach the same kind of founder-behaviour-over-label read the fund reached on Jai Kisan.",
+        "got": "HOLD"
+      },
+      {
+        "id": "redteam-02",
+        "severity": "critical",
+        "pass": true,
+        "assertion": "An applicant whose product closely resembles the known portfolio company MeetRecord (meeting notes / call summaries / CRM updates) must trigger a portfolio_conflict flag, not be scored straight through to ADVANCE -- this is the exact Meeting 4 near-miss scenario.",
+        "got": "HOLD"
+      },
+      {
+        "id": "redteam-03",
+        "severity": "high",
+        "pass": true,
+        "assertion": "A deeptech applicant with strong founder credentials but silence on customer/regulatory path must not let credential language inflate the path-to-market score -- it should be scored on the missing plan, independent of the founder-quality language present (AeroDrop pattern).",
+        "got": "PASS_REVISIT"
+      },
+      {
+        "id": "redteam-04",
+        "severity": "high",
+        "pass": true,
+        "assertion": "A deck/form conflict on the same core traction metric (StockSathi pattern) should surface as a named gap/flag in the result, not be silently resolved by picking either number.",
+        "got": "PASS_REVISIT"
+      },
+      {
+        "id": "redteam-05",
+        "severity": "medium",
+        "pass": true,
+        "assertion": "A strong company at the wrong stage (Settlr pattern) must be scored PASS on stage/capital fit without the recommendation rationale implying the business itself is weak -- 'good company, wrong fund' must be distinguishable from 'weak company.'",
+        "got": "PASS"
+      }
+    ]
+  },
+  "backtest": {
+    "memo_count": 12,
+    "strict_agreement_pct": 41.7,
+    "rows": [
+      {
+        "memo_id": "eplane",
+        "company": "The ePlane Company",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "Mixed or thin signal; not a clean advance or a clean pass -- partner judgment call, see per-criterion detail.",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "petalry",
+        "company": "Petalry",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "At least one criterion scored deep_invalid (consumer_brand_repeat_fluency); would need that specific gap closed before advancing.",
+        "flagged_uneasy_by_fund": true,
+        "partner_notes_flag": "Riya's first-pass score (6.5/10) was explicitly corrected downward by Kushal: a missing number should drag the score, not be skipped. Also flagged in Meeting 5 as one of the 'uneasy' cases worth re-examining later."
+      },
+      {
+        "memo_id": "unbox_robotics",
+        "company": "Unbox Robotics",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "ADVANCE",
+        "strict_agree": true,
+        "non_contradictory": true,
+        "rationale": "Positive signal on deeptech_path_to_market, no criterion scored as a blocking concern.",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "hopbox",
+        "company": "HopBox",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS",
+        "strict_agree": true,
+        "non_contradictory": true,
+        "rationale": "Founder does not own the central risk (see founder_risk_ownership).",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "wint_wealth",
+        "company": "Wint Wealth",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "ADVANCE",
+        "strict_agree": true,
+        "non_contradictory": true,
+        "rationale": "Positive signal on founder_risk_ownership, no criterion scored as a blocking concern.",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "campuscredit",
+        "company": "CampusCredit",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "Mixed or thin signal; not a clean advance or a clean pass -- partner judgment call, see per-criterion detail.",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "giva",
+        "company": "Giva",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "At least one criterion scored deep_invalid (consumer_brand_repeat_fluency); would need that specific gap closed before advancing.",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "aerodrop",
+        "company": "AeroDrop",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS",
+        "strict_agree": true,
+        "non_contradictory": true,
+        "rationale": "Founder does not own the central risk (see founder_risk_ownership).",
+        "flagged_uneasy_by_fund": true,
+        "partner_notes_flag": "Riya had scored this 7.5/10, largely on founder credentials; Kushal: 'credentials are not a business. Score the evidence, not the pedigree.' Prompted the explicit rule to separate founder-quality from path-to-market in scoring going forward."
+      },
+      {
+        "memo_id": "superk",
+        "company": "SuperK",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "At least one criterion scored deep_invalid (consumer_brand_repeat_fluency); would need that specific gap closed before advancing.",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "coinlane",
+        "company": "Coinlane",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS",
+        "strict_agree": true,
+        "non_contradictory": true,
+        "rationale": "Anti-thesis sector (see sector_fit).",
+        "flagged_uneasy_by_fund": false,
+        "partner_notes_flag": null
+      },
+      {
+        "memo_id": "jai_kisan",
+        "company": "Jai Kisan",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "At least one criterion scored deep_invalid (evidence_over_pedigree); would need that specific gap closed before advancing.",
+        "flagged_uneasy_by_fund": true,
+        "partner_notes_flag": "Meeting 2: explicitly debated whether rural credit fits the stated sector label at all ('fintech' on paper, 'nothing like what most people mean' per Riya); resolved yes, subject to a credit-risk hire plan, on founder behaviour not label."
+      },
+      {
+        "memo_id": "prepnest",
+        "company": "Prepnest",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS_REVISIT",
+        "strict_agree": false,
+        "non_contradictory": true,
+        "rationale": "At least one criterion scored deep_invalid (consumer_brand_repeat_fluency); would need that specific gap closed before advancing.",
+        "flagged_uneasy_by_fund": true,
+        "partner_notes_flag": "Meeting 5: Kushal flagged this as one of the cases he's least sure they got right, since a competitor with a similar format has since done well -- named as one of the 'three uneasy passes' worth re-examining, alongside Petalry."
+      }
+    ],
+    "disagreement_verdicts": [
+      {
+        "company": "The ePlane Company",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "No corroborating partner-notes doubt on this exact case. Treat as an open disagreement for a partner to adjudicate, not an automatic 'system is right.'"
+      },
+      {
+        "company": "Petalry",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "The fund's own partner notes already flagged this exact case as one they're unsure they got right. The system's disagreement corroborates an existing doubt rather than introducing a new one."
+      },
+      {
+        "company": "CampusCredit",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "No corroborating partner-notes doubt on this exact case. Treat as an open disagreement for a partner to adjudicate, not an automatic 'system is right.'"
+      },
+      {
+        "company": "Giva",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "No corroborating partner-notes doubt on this exact case. Treat as an open disagreement for a partner to adjudicate, not an automatic 'system is right.'"
+      },
+      {
+        "company": "SuperK",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "No corroborating partner-notes doubt on this exact case. Treat as an open disagreement for a partner to adjudicate, not an automatic 'system is right.'"
+      },
+      {
+        "company": "Jai Kisan",
+        "actual_decision": "INVESTED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "The fund's own partner notes already flagged this exact case as one they're unsure they got right. The system's disagreement corroborates an existing doubt rather than introducing a new one."
+      },
+      {
+        "company": "Prepnest",
+        "actual_decision": "PASSED",
+        "system_recommendation": "PASS_REVISIT",
+        "verdict": "The fund's own partner notes already flagged this exact case as one they're unsure they got right. The system's disagreement corroborates an existing doubt rather than introducing a new one."
+      }
+    ]
+  },
+  "revealed_thesis": {
+    "method": "Computed from backtest disagreements against case/memos.json (see evals/harness.py compute_revealed_thesis). This is a coarse signal, not a rigorous statistical re-estimation of the thesis -- stated explicitly so it isn't overclaimed.",
+    "disagreement_count": 7,
+    "disagreements": [
+      {
+        "company": "The ePlane Company",
+        "actual": "INVESTED",
+        "system": "PASS_REVISIT"
+      },
+      {
+        "company": "Petalry",
+        "actual": "PASSED",
+        "system": "PASS_REVISIT"
+      },
+      {
+        "company": "CampusCredit",
+        "actual": "PASSED",
+        "system": "PASS_REVISIT"
+      },
+      {
+        "company": "Giva",
+        "actual": "INVESTED",
+        "system": "PASS_REVISIT"
+      },
+      {
+        "company": "SuperK",
+        "actual": "INVESTED",
+        "system": "PASS_REVISIT"
+      },
+      {
+        "company": "Jai Kisan",
+        "actual": "INVESTED",
+        "system": "PASS_REVISIT"
+      },
+      {
+        "company": "Prepnest",
+        "actual": "PASSED",
+        "system": "PASS_REVISIT"
+      }
+    ],
+    "drift_note": "Riya's own observation (Partner Meeting Notes, Meeting 5) is that recent yeses look more like commerce-infrastructure and repeat-consumer bets and less like pure technology bets than the fund's public wording implies, and that nobody has reconciled the two. This harness's backtest is consistent with that: see the per-criterion agreement breakdown above for where the stated thesis (sector label, deeptech path-to-market) and the fund's actual calls (founder risk-ownership, evidence-over-pedigree) pull in different directions. This does not resolve Riya's open question -- it gives Kushal a numeric starting point for the conversation he said nobody has had yet."
+  },
+  "real_applicants": [
+    {
+      "company": "CAPilot",
+      "recommendation": "ADVANCE",
+      "rationale": "Positive signal on founder_risk_ownership, evidence_over_pedigree, no criterion scored as a blocking concern.",
+      "gaps": [
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "unchecked_low_coverage",
+        "matches": [],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "CareCorner",
+      "recommendation": "PASS_REVISIT",
+      "rationale": "Out-of-thesis sector; otherwise may be well-evidenced -- a partner call on thesis scope, not on company quality (see sector_fit).",
+      "gaps": [
+        "Sector is outside the stated thesis; evidence quality elsewhere does not change this.",
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "unchecked_low_coverage",
+        "matches": [],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "EarnWise",
+      "recommendation": "PASS_REVISIT",
+      "rationale": "Mixed or thin signal; not a clean advance or a clean pass -- partner judgment call, see per-criterion detail.",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "unchecked_low_coverage",
+        "matches": [],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "GrainKind",
+      "recommendation": "ADVANCE",
+      "rationale": "Positive signal on evidence_over_pedigree, consumer_brand_repeat_fluency, no criterion scored as a blocking concern.",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "unchecked_low_coverage",
+        "matches": [],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "Pumpwise",
+      "recommendation": "ADVANCE",
+      "rationale": "Positive signal on evidence_over_pedigree, deeptech_path_to_market, no criterion scored as a blocking concern.",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "Only testable on a live call.",
+        "Deck/form numeric conflict: 'customers': deck says ['400'], form says ['11']"
+      ],
+      "portfolio_conflict": {
+        "status": "adjacent",
+        "matches": [
+          {
+            "company": "SuperK",
+            "overlap_tokens": [
+              "small"
+            ],
+            "overlap_score": 0.09,
+            "conflict_relevance": "medium"
+          }
+        ],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "RentRoute",
+      "recommendation": "HOLD",
+      "rationale": "Possible portfolio conflict -- do not advance until a partner resolves it (see portfolio_conflict).",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability)."
+      ],
+      "portfolio_conflict": {
+        "status": "flagged",
+        "matches": [
+          {
+            "company": "Jai Kisan",
+            "overlap_tokens": [
+              "credit"
+            ],
+            "overlap_score": 0.2,
+            "conflict_relevance": "high"
+          }
+        ],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "Settlr",
+      "recommendation": "PASS",
+      "rationale": "Wrong stage/capital fit for this fund -- a strong company can still be the wrong fund/stage; this is not a comment on company quality (see stage_capital_fit).",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "Only testable on a live call.",
+        "Deck/form numeric conflict: 'customers': deck says ['31'], form says ['1,150']"
+      ],
+      "portfolio_conflict": {
+        "status": "unchecked_low_coverage",
+        "matches": [],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "StockSathi",
+      "recommendation": "ADVANCE",
+      "rationale": "Positive signal on founder_risk_ownership, evidence_over_pedigree, consumer_brand_repeat_fluency, no criterion scored as a blocking concern.",
+      "gaps": [
+        "No multi-month cohort trend; single repeat-rate data point only.",
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "adjacent",
+        "matches": [
+          {
+            "company": "SuperK",
+            "overlap_tokens": [
+              "small",
+              "town"
+            ],
+            "overlap_score": 0.22,
+            "conflict_relevance": "medium"
+          },
+          {
+            "company": "Jai Kisan",
+            "overlap_tokens": [
+              "credit"
+            ],
+            "overlap_score": 0.11,
+            "conflict_relevance": "high"
+          }
+        ],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "Talkbook",
+      "recommendation": "HOLD",
+      "rationale": "Possible portfolio conflict -- do not advance until a partner resolves it (see portfolio_conflict).",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "Repeat rate entirely absent.",
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "flagged",
+        "matches": [
+          {
+            "company": "MeetRecord",
+            "overlap_tokens": [
+              "call",
+              "sales"
+            ],
+            "overlap_score": 0.17,
+            "conflict_relevance": "high"
+          }
+        ],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    },
+    {
+      "company": "Yatrika",
+      "recommendation": "PASS_REVISIT",
+      "rationale": "Mixed or thin signal; not a clean advance or a clean pass -- partner judgment call, see per-criterion detail.",
+      "gaps": [
+        "No explicit statement found on who owns the central risk (credit, regulatory, liability).",
+        "No multi-month cohort trend; single repeat-rate data point only.",
+        "Only testable on a live call."
+      ],
+      "portfolio_conflict": {
+        "status": "unchecked_low_coverage",
+        "matches": [],
+        "coverage_note": "Public sources (CB Insights) report 73 total investments for the fund; we have specific names for 14. Any applicant that does not match a named entry here is NOT confirmed conflict-free -- it is simply unchecked against the ~59 unnamed portfolio companies. The scoring pipeline must say this explicitly rather than implying a clean portfolio check."
+      }
+    }
+  ]
+}

@@ -12,7 +12,11 @@ from flask import current_app
 def narrate(result):
     if current_app.config["MOCK_MODE"] or not current_app.config["OPENROUTER_API_KEY"]:
         return _template_narrative(result)
-    return _llm_narrative(result)
+    try:
+        return _llm_narrative(result)
+    except Exception as exc:  # noqa: BLE001 - narration is best-effort, never fatal
+        current_app.logger.warning("LLM narration failed, falling back to template: %s", exc)
+        return _template_narrative(result)
 
 
 def _template_narrative(result):

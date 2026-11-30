@@ -1,2 +1,13 @@
+[project]
+name = "all-in-capital-triage"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask==3.0.3",
+    "openai==1.59.6",
+    "tavily-python==0.5.0",
+    "python-dotenv==1.0.1",
+]
+
 [tool.vercel]
 entrypoint = "wsgi:app"
